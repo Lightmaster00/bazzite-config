@@ -3,12 +3,15 @@
 # Steam account exists. Each step is done once: Borne updates itself afterwards,
 # and stays uninstalled if the user removes it.
 
-SRC="${BORNE_SRC:-/usr/share/console-os/Borne}"
+SRC="${BORNE_SRC:-/usr/share/bazzite-config/Borne}"
 DEST="$HOME/.local/opt/Borne"
-STATE="${XDG_STATE_HOME:-$HOME/.local/state}/console-os"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/bazzite-config"
 
 # Regular users only (not the login screen's account)
 [ "$(id -u)" -ge 1000 ] || exit 0
+# The image was called console-os: keep what was already done
+OLD_STATE="${STATE%/*}/console-os"
+[ -d "$OLD_STATE" ] && [ ! -e "$STATE" ] && mv "$OLD_STATE" "$STATE"
 mkdir -p "$STATE" || exit 1
 
 if [ ! -e "$STATE/borne-installed" ]; then

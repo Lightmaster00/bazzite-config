@@ -41,8 +41,8 @@ jobs:
         id: compare
         env:
           BASE: ghcr.io/ublue-os/bazzite-deck:stable
-          OURS: ghcr.io/${{ github.repository_owner }}/console-os:latest
-          LABEL: io.github.lightmaster00.console-os.base-digest
+          OURS: ghcr.io/${{ github.repository_owner }}/bazzite-config:latest
+          LABEL: io.github.lightmaster00.bazzite-config.base-digest
           EVENT: ${{ github.event_name }}
           FORCE: ${{ inputs.force }}
           ACTOR: ${{ github.actor }}
@@ -169,6 +169,8 @@ jobs:
         run: |
           set -euox pipefail
           for tag in ${ALIAS_TAGS}; do
+            # The former name, for a PC that has not switched yet
+            podman push ${IMAGE_NAME}:${tag} ${IMAGE_REGISTRY}/console-os:${tag}
             podman push --digestfile=/tmp/digestfile ${IMAGE_NAME}:${tag} ${IMAGE_REGISTRY}/${IMAGE_NAME}:${tag}
           done
 

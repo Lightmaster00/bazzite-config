@@ -14,12 +14,12 @@ command -v fusermount3 || dnf5 install -y fuse3
 # the user's home at first login, because it updates itself from there.
 BORNE_URL="https://github.com/Lightmaster00/borne/releases/latest/download"
 BORNE_TAR="Borne-linux-x86_64.tar.gz"
-mkdir -p /tmp/borne /usr/share/console-os
+mkdir -p /tmp/borne /usr/share/bazzite-config
 curl -fsSL --retry 3 -o "/tmp/borne/${BORNE_TAR}" "${BORNE_URL}/${BORNE_TAR}"
 curl -fsSL --retry 3 -o /tmp/borne/SHA256SUMS "${BORNE_URL}/SHA256SUMS"
 (cd /tmp/borne && grep "  ${BORNE_TAR}\$" SHA256SUMS | sha256sum -c -)
-tar xzf "/tmp/borne/${BORNE_TAR}" --no-same-owner -C /usr/share/console-os
-test -x /usr/share/console-os/Borne/install.sh
+tar xzf "/tmp/borne/${BORNE_TAR}" --no-same-owner -C /usr/share/bazzite-config
+test -x /usr/share/bazzite-config/Borne/install.sh
 
 # Sunshine (remote screen with Moonlight), the system package: unlike the Flatpak, it
 # can capture Steam Gaming Mode, through KMS, which needs CAP_SYS_ADMIN

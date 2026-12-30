@@ -1,4 +1,4 @@
-# console-os
+# bazzite-config
 
 A [Bazzite](https://bazzite.gg) image for a living-room PC with AMD graphics. It starts
 in Steam Gaming Mode and is built on top of `bazzite-deck:stable`.
@@ -39,14 +39,17 @@ If something breaks, `sudo bootc rollback` and a restart bring back the previous
 Install Bazzite with Steam Gaming Mode, then:
 
 ```
-sudo bootc switch ghcr.io/lightmaster00/console-os:latest
+sudo bootc switch ghcr.io/lightmaster00/bazzite-config:latest
 systemctl reboot
 ```
+
+This image was called `console-os`. That name still receives every new version, so a PC
+that follows it keeps updating. To move to the new name, run the two commands above.
 
 After pairing a new controller: `sudo systemctl restart console-controllers`
 
 If you uninstall Borne, it stays uninstalled. To get it back, run
-`/usr/share/console-os/Borne/install.sh`.
+`/usr/share/bazzite-config/Borne/install.sh`.
 
 Go back to the previous version: `sudo bootc rollback`, then reboot.
 

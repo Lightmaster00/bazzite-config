@@ -10,7 +10,7 @@ COPY system_files /system_files
 FROM ${BASE_IMAGE}
 # The base image's digest: the workflow rebuilds only when Bazzite publishes a new one
 ARG BASE_DIGEST=
-LABEL io.github.lightmaster00.console-os.base-digest="${BASE_DIGEST}"
+LABEL io.github.lightmaster00.bazzite-config.base-digest="${BASE_DIGEST}"
 ## Other possible base images include:
 # FROM ghcr.io/ublue-os/bazzite:testing
 # FROM ghcr.io/ublue-os/aurora:stable
